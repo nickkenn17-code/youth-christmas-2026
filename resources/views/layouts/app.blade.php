@@ -11,10 +11,10 @@
 
     <meta property="og:type" content="website">
     <meta property="og:title" content="{{ config('event.title') }} — {{ config('event.subtitle') }}">
-    <meta property="og:description" content="A Christmas premiere for the King. Worship, drama, dinner, and wonder.">
+    <meta property="og:description" content="A Christmas premiere for the King. Worship, glory, celebration, and wonder.">
     <meta property="og:locale" content="id_ID">
 
-    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23320811'/%3E%3Crect x='3.5' y='3.5' width='57' height='57' fill='none' stroke='%23CFA04C' stroke-width='1'/%3E%3Ctext x='32' y='45' font-family='Georgia,serif' font-size='36' fill='%23CFA04C' text-anchor='middle'%3EG%3C/text%3E%3C/svg%3E">
+    <link rel="icon" type="image/png" href="{{ asset('images/logo.png') }}">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
