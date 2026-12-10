@@ -1,0 +1,621 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+@source '../views/**/*.blade.php';
+@source '../js/**/*.js';
+
+/*
+|--------------------------------------------------------------------------
+| Design tokens — "Glory in the Manger"
+|--------------------------------------------------------------------------
+| A brighter Christmas-premiere burgundy, warm gold foil, pine emerald,
+| and a red-carpet crimson for the Hollywood side.
+*/
+@theme {
+    --font-display: 'Playfair Display', ui-serif, Georgia, 'Times New Roman', serif;
+    --font-sans: 'Plus Jakarta Sans', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+    --color-velvet-950: #320811;
+    --color-velvet-900: #470d19;
+    --color-velvet-800: #5c1322;
+    --color-oxblood: #7a1b29;
+    --color-carpet: #a32638;
+
+    --color-gold-100: #fbefcf;
+    --color-gold-200: #f2dca8;
+    --color-gold-300: #e7c67f;
+    --color-gold-400: #dcb266;
+    --color-gold-500: #cfa04c;
+    --color-gold-600: #a97a2f;
+
+    --color-royal-emerald: #0c4430;
+    --color-emerald-mist: #9fd8c0;
+
+    --color-ivory: #fbf5ea;
+}
+
+/* ------------------------------------------------------------------ */
+/* Base                                                                */
+/* ------------------------------------------------------------------ */
+@layer base {
+    html {
+        scroll-behavior: smooth;
+        scroll-padding-top: 4.5rem;
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+        background-color: #1c0408;
+        background-image: radial-gradient(
+            ellipse 80% 55% at 50% 0%,
+            rgba(122, 27, 41, 0.55),
+            transparent 68%
+        );
+        @apply font-sans font-light text-ivory antialiased;
+        overflow-x: hidden;
+    }
+
+    ::selection {
+        background: #cfa04c;
+        color: #320811;
+    }
+
+    :focus-visible {
+        outline: 1px solid #f2dca8;
+        outline-offset: 3px;
+    }
+
+    [x-cloak] {
+        display: none !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        html {
+            scroll-behavior: auto;
+        }
+
+        *,
+        *::before,
+        *::after {
+            animation-duration: 0.01ms !important;
+            animation-iteration-count: 1 !important;
+            transition-duration: 0.01ms !important;
+        }
+
+        .js [data-reveal] {
+            opacity: 1 !important;
+            transform: none !important;
+        }
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Components                                                          */
+/* ------------------------------------------------------------------ */
+@layer components {
+    /* The mobile "stage" — a printed invitation page on a dark desk. */
+    .app-shell {
+        background-color: #320811;
+        background-image:
+            radial-gradient(ellipse 120% 42% at 50% 0%, rgba(163, 38, 56, 0.55), transparent 70%),
+            linear-gradient(180deg, #3e0a14 0%, #320811 40%, #320811 100%);
+        border-inline: 1px solid rgba(207, 160, 76, 0.16);
+    }
+
+    @media (min-width: 48rem) {
+        .app-shell {
+            box-shadow: 0 40px 120px -40px rgba(0, 0, 0, 0.95);
+        }
+    }
+
+    /* Fixed film grain — cotton-paper texture over the entire viewport. */
+    .grain-overlay {
+        position: fixed;
+        inset: 0;
+        z-index: 90;
+        pointer-events: none;
+        opacity: 0.035;
+        mix-blend-mode: soft-light;
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220' viewBox='0 0 220 220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.86' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Typography                                                          */
+    /* ------------------------------------------------------------------ */
+    .kicker {
+        @apply font-mono text-[9px] font-medium uppercase tracking-[0.3em] text-gold-200/60;
+    }
+
+    .section-title {
+        @apply font-display text-[2.4rem] font-medium leading-[1.02] tracking-[-0.015em] text-ivory;
+    }
+
+    .body-copy {
+        @apply text-[13px] font-light leading-[1.8] text-ivory/60;
+    }
+
+    .lead-serif {
+        @apply font-display text-[1.4rem] font-normal leading-[1.35] text-gold-200;
+    }
+
+    /* Gold-foil lettering, like the flyer's title. */
+    .gold-foil {
+        color: #e7c67f;
+        background: linear-gradient(180deg, #fbefcf 0%, #f2dca8 28%, #dcb266 62%, #cfa04c 100%);
+        -webkit-background-clip: text;
+        background-clip: text;
+        filter: drop-shadow(0 0 22px rgba(220, 178, 102, 0.16));
+    }
+
+    @supports ((background-clip: text) or (-webkit-background-clip: text)) {
+        .gold-foil {
+            color: transparent;
+            -webkit-text-fill-color: transparent;
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Buttons & links                                                     */
+    /* ------------------------------------------------------------------ */
+    .btn-solid {
+        @apply relative flex w-full items-center justify-between gap-4 border border-gold-500 bg-gold-500 px-5 py-4 font-mono text-[9.5px] font-medium uppercase tracking-[0.26em] text-velvet-950;
+        transition:
+            background-color 0.28s ease,
+            border-color 0.28s ease,
+            color 0.28s ease;
+    }
+
+    .btn-solid:hover {
+        @apply border-gold-200 bg-gold-200 text-velvet-950;
+    }
+
+    .btn-solid:active {
+        transform: translateY(1px);
+    }
+
+    .btn-solid:disabled {
+        cursor: wait;
+        opacity: 0.7;
+    }
+
+    .btn-line {
+        @apply flex w-full items-center justify-between gap-4 border border-gold-500/30 px-5 py-4 font-mono text-[9.5px] font-medium uppercase tracking-[0.26em] text-gold-200;
+        transition:
+            background-color 0.28s ease,
+            border-color 0.28s ease,
+            color 0.28s ease;
+    }
+
+    .btn-line:hover {
+        @apply border-gold-500/70 bg-gold-500/10 text-ivory;
+    }
+
+    .btn-line:active {
+        transform: translateY(1px);
+    }
+
+    .text-link {
+        @apply inline-flex items-center gap-1.5 border-b border-gold-500/30 pb-1 font-mono text-[9px] font-medium uppercase tracking-[0.22em] text-gold-200;
+        transition:
+            color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .text-link:hover {
+        @apply border-gold-200 text-ivory;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Hero                                                                */
+    /* ------------------------------------------------------------------ */
+    .hero {
+        position: relative;
+        isolation: isolate;
+        background:
+            radial-gradient(ellipse 55% 38% at 0% 0%, rgba(163, 38, 56, 0.5), transparent 72%),
+            radial-gradient(ellipse 55% 38% at 100% 0%, rgba(163, 38, 56, 0.5), transparent 72%),
+            linear-gradient(
+                112deg,
+                transparent 32%,
+                rgba(242, 220, 168, 0.04) 43%,
+                rgba(242, 220, 168, 0.085) 50%,
+                rgba(242, 220, 168, 0.04) 57%,
+                transparent 68%
+            ),
+            radial-gradient(ellipse 80% 45% at 72% -6%, rgba(220, 178, 102, 0.22), transparent 62%),
+            radial-gradient(ellipse 95% 60% at 18% 18%, rgba(163, 38, 56, 0.78), transparent 70%),
+            linear-gradient(180deg, #4a0c16 0%, #5c1020 46%, #320811 100%);
+    }
+
+    .hero-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        background-size: cover;
+        background-position: center 38%;
+        opacity: 0.5;
+        filter: saturate(0.82) contrast(1.04);
+    }
+
+    .hero-vignette {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+            linear-gradient(180deg, rgba(50, 8, 17, 0.66) 0%, rgba(50, 8, 17, 0.16) 34%, rgba(50, 8, 17, 0.86) 76%, #320811 100%),
+            radial-gradient(ellipse 105% 70% at 50% 40%, transparent 30%, rgba(50, 8, 17, 0.55) 100%);
+    }
+
+    /* Thin architectural corner marks framing the hero. */
+    .hero-corner {
+        position: absolute;
+        z-index: 1;
+        width: 22px;
+        height: 22px;
+        border-color: rgba(207, 160, 76, 0.55);
+        pointer-events: none;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Countdown                                                           */
+    /* ------------------------------------------------------------------ */
+    .count-number {
+        font-variant-numeric: tabular-nums;
+        line-height: 0.9;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Forms                                                               */
+    /* ------------------------------------------------------------------ */
+    .field-label {
+        @apply mb-2 block font-mono text-[8.5px] font-medium uppercase tracking-[0.26em] text-gold-200/60;
+    }
+
+    .field-input {
+        @apply w-full rounded-none border border-gold-500/20 bg-velvet-900/70 px-4 py-3.5 text-[15px] font-light text-ivory placeholder:text-ivory/25;
+        transition:
+            border-color 0.2s ease,
+            background-color 0.2s ease,
+            box-shadow 0.2s ease;
+    }
+
+    .field-input:focus {
+        border-color: rgba(207, 160, 76, 0.8);
+        background: rgba(71, 13, 25, 0.92);
+        outline: none;
+        box-shadow: inset 0 0 0 1px rgba(207, 160, 76, 0.4);
+    }
+
+    .field-input.has-error {
+        border-color: rgba(248, 113, 113, 0.55);
+    }
+
+    .choice {
+        @apply relative flex cursor-pointer items-center gap-3 border border-gold-500/20 bg-velvet-900/40 px-3 py-3;
+        transition:
+            border-color 0.2s ease,
+            background-color 0.2s ease;
+    }
+
+    .choice:hover {
+        border-color: rgba(207, 160, 76, 0.5);
+    }
+
+    .choice.is-selected {
+        border-color: rgba(207, 160, 76, 0.85);
+        background: rgba(207, 160, 76, 0.09);
+    }
+
+    .choice-mark {
+        @apply grid h-4 w-4 shrink-0 place-items-center border border-gold-500/40;
+        transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .choice.is-selected .choice-mark {
+        @apply border-gold-400 bg-gold-500;
+    }
+
+    .stepper-btn {
+        @apply grid h-11 w-11 shrink-0 place-items-center border border-gold-500/30 text-lg font-light text-gold-200;
+        transition:
+            background-color 0.2s ease,
+            border-color 0.2s ease;
+    }
+
+    .stepper-btn:hover {
+        @apply border-gold-400 bg-gold-500/10;
+    }
+
+    .stepper-btn:disabled {
+        cursor: not-allowed;
+        opacity: 0.3;
+    }
+
+    .error-text {
+        @apply mt-1.5 font-mono text-[10px] leading-4 text-red-300/90;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Dress-code lookbook                                                 */
+    /* ------------------------------------------------------------------ */
+    .look-stage {
+        position: relative;
+        overflow: hidden;
+    }
+
+    .look-stage::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background: linear-gradient(
+            115deg,
+            transparent 34%,
+            rgba(255, 255, 255, 0.12) 48%,
+            transparent 62%
+        );
+        transform: translateX(-130%);
+        animation: look-sheen 7s ease-in-out infinite;
+    }
+
+    .look-row {
+        animation: look-row-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Snowfall & winter atmosphere                                        */
+    /* ------------------------------------------------------------------ */
+    .snow-fall {
+        position: fixed;
+        top: 0;
+        left: 50%;
+        z-index: 35;
+        height: 100dvh;
+        width: 100%;
+        max-width: 28rem;
+        overflow: hidden;
+        transform: translateX(-50%);
+        pointer-events: none;
+    }
+
+    .snow-fall span {
+        position: absolute;
+        top: -8%;
+        left: var(--x);
+        width: var(--s);
+        height: var(--s);
+        border-radius: 9999px;
+        background: #fbf5ea;
+        opacity: 0;
+        filter: blur(0.25px);
+        box-shadow: 0 0 4px rgba(251, 245, 234, 0.42);
+        animation: snow-fall var(--d) linear infinite;
+        animation-delay: var(--delay);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .snow-fall span {
+            top: var(--x);
+            opacity: 0.28;
+            animation: none;
+            transform: none;
+        }
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Hollywood film strip                                                */
+    /* ------------------------------------------------------------------ */
+    .filmstrip {
+        position: relative;
+        height: 16px;
+        border-block: 1px solid rgba(207, 160, 76, 0.18);
+    }
+
+    .filmstrip::before,
+    .filmstrip::after {
+        content: '';
+        position: absolute;
+        right: 0;
+        left: 0;
+        height: 4px;
+        background-image: repeating-linear-gradient(
+            90deg,
+            rgba(242, 220, 168, 0.3) 0 5px,
+            transparent 5px 16px
+        );
+    }
+
+    .filmstrip::before {
+        top: 2px;
+    }
+
+    .filmstrip::after {
+        bottom: 2px;
+    }
+
+    .snowflake-slow {
+        animation: snow-spin 80s linear infinite;
+        transform-origin: center;
+    }
+
+    /* A straight run of warm marquee bulbs — cinema sign, Christmas lights. */
+    .marquee-lights {
+        position: relative;
+        height: 12px;
+        opacity: 0.75;
+    }
+
+    .marquee-lights::before,
+    .marquee-lights::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background-image:
+            radial-gradient(circle, #fbefcf 0 1.25px, transparent 1.9px),
+            radial-gradient(circle, #d95a6a 0 1.25px, transparent 1.9px);
+        background-position:
+            11px center,
+            33px center;
+        background-size:
+            44px 100%,
+            44px 100%;
+    }
+
+    .marquee-lights::before {
+        animation: bulb-flicker 5.5s ease-in-out infinite alternate;
+    }
+
+    .marquee-lights::after {
+        opacity: 0.55;
+        filter: blur(3px);
+        background-image:
+            radial-gradient(circle, rgba(251, 239, 207, 0.85) 0 2px, transparent 2.8px),
+            radial-gradient(circle, rgba(217, 90, 106, 0.8) 0 2px, transparent 2.8px);
+        background-position:
+            11px center,
+            33px center;
+        background-size:
+            44px 100%,
+            44px 100%;
+    }
+
+    /* A low, hand-drawn pine garland for the Christmas side of the evening. */
+    .garland {
+        display: block;
+        width: 100%;
+        height: 28px;
+        opacity: 0.9;
+    }
+
+    .star-twinkle {
+        animation: star-twinkle 6s ease-in-out infinite alternate;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* RSVP confirmation receipt                                          */
+    /* ------------------------------------------------------------------ */
+    .receipt {
+        position: relative;
+        border: 1px solid rgba(207, 160, 76, 0.4);
+        background: rgba(71, 13, 25, 0.6);
+    }
+
+    .receipt::before {
+        content: '';
+        position: absolute;
+        inset-inline: 0;
+        top: 0;
+        height: 2px;
+        background: #cfa04c;
+    }
+
+    /* ------------------------------------------------------------------ */
+    /* Scroll reveal (progressive enhancement via the .js class)           */
+    /* ------------------------------------------------------------------ */
+    .js [data-reveal] {
+        opacity: 0;
+        transform: translate3d(0, 18px, 0);
+        transition:
+            opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+            transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+        will-change: opacity, transform;
+    }
+
+    .js [data-reveal].is-visible {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+/* ------------------------------------------------------------------ */
+/* Motion                                                              */
+/* ------------------------------------------------------------------ */
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes snow-fall {
+    0% {
+        transform: translate3d(0, -6vh, 0);
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0.7;
+    }
+
+    85% {
+        opacity: 0.5;
+    }
+
+    100% {
+        transform: translate3d(var(--drift, 18px), 108vh, 0);
+        opacity: 0;
+    }
+}
+
+@keyframes snow-spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+@keyframes bulb-flicker {
+    from {
+        opacity: 0.55;
+    }
+
+    to {
+        opacity: 0.95;
+    }
+}
+
+@keyframes star-twinkle {
+    from {
+        opacity: 0.45;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes look-sheen {
+    0%,
+    55% {
+        transform: translateX(-130%);
+    }
+
+    100% {
+        transform: translateX(130%);
+    }
+}
+
+@keyframes look-row-in {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+.spinner {
+    width: 12px;
+    height: 12px;
+    border: 1.5px solid rgba(50, 8, 17, 0.25);
+    border-top-color: #320811;
+    border-radius: 9999px;
+    animation: spin 0.7s linear infinite;
+}
