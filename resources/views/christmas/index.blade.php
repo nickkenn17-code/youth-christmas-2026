@@ -662,9 +662,7 @@
 
                         <div x-html="passHtml"></div>
 
-                        <p class="mt-4 text-[10px] font-light leading-5 text-ivory/40">
-                            Screenshot halaman ini sebagai bukti.
-                        </p>
+
 
                         <button type="button" class="btn-line mt-4" @click="resetForm">
                             <span>Isi untuk tamu lain</span>
